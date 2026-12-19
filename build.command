@@ -32,7 +32,7 @@ copy_swift "$bin"
 test -f "$fw/libswiftCore.dylib"
 codesign --force -s - "$app"
 codesign --verify --deep --strict "$app"
-lipo -verify_arch x86_64 "$bin"
+lipo "$bin" -verify_arch x86_64
 otool -l "$bin" | grep -E '(^[[:space:]]*(minos|version) 10\.13(\.0)?$)'
 ditto -c -k --keepParent "$app" build/Vanta-Intel.zip
 echo "$app"

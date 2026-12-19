@@ -5,7 +5,7 @@ on:
     branches: [main, vanta-build]
     paths: ['Sources/**', 'Vanta.app/**', 'build.command', '.github/workflows/vanta.yml', 'preview.js']
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -13,7 +13,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: node preview.js
       - run: bash build.command
       - name: Test native layout on runner
@@ -25,3 +25,11 @@ jobs:
           name: Vanta-High-Sierra
           path: build/Vanta-Intel.zip
           if-no-files-found: error
+      - name: Publish preview for Intel Macs
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build
+          shasum -a 256 Vanta-Intel.zip > SHA256.txt
+          gh release create "v0.1-preview.${GITHUB_RUN_NUMBER}" Vanta-Intel.zip SHA256.txt --target "$GITHUB_SHA" --prerelease --title "Vanta 0.1 · Intel preview ${GITHUB_RUN_NUMBER}" --notes "Intel x86_64 · macOS 10.13+. Подпись ad hoc. Тесты выполняются на современной macOS. Запуск на High Sierra пока не подтверждён."
