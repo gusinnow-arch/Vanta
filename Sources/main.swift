@@ -114,7 +114,7 @@ final class Controller: NSObject, NSApplicationDelegate {
             let p=NSOpenPanel()
             p.canChooseDirectories=action=="scan";p.canChooseFiles=action=="launch"
             if action=="launch" {p.allowedFileTypes=["app"];p.directoryURL=URL(fileURLWithPath:"/Applications")}
-            if p.runModal == .OK, let url=p.url {
+            if p.runModal() == .OK, let url=p.url {
                 if action=="launch" { NSWorkspace.shared.open(url) } else {scan(url.path)}
             }
         case "settings": NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.users")!)
