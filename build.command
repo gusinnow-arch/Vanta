@@ -6,6 +6,18 @@ mkdir -p build
 out="$(mktemp -d "$PWD/build/compile.XXXXXX")"
 app="$out/Vanta.app"
 ditto Vanta.app "$app"
+icons="$out/AppIcon.iconset"
+mkdir -p "$icons"
+res="$app/Contents/Resources"
+for size in 16 32 128 256 512; do
+  sips -z "$size" "$size" "$res/Vanta.png" --out "$icons/icon_${size}x${size}.png" >/dev/null
+  sips -z "$((size*2))" "$((size*2))" "$res/Vanta.png" --out "$icons/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$icons" -o "$res/AppIcon.icns"
+iconutil -c iconset "$res/AppIcon.icns" -o "$out/check.iconset"
+for icon in "$icons"/*.png; do
+  test -s "$out/check.iconset/$(basename "$icon")"
+done
 bin="$app/Contents/MacOS/Vanta"
 rm "$bin"
 xcrun --sdk macosx swiftc -swift-version 5 -O -target x86_64-apple-macosx10.13 -sdk "$(xcrun --sdk macosx --show-sdk-path)" -framework Cocoa -framework JavaScriptCore -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/../Frameworks Sources/main.swift -o "$bin"

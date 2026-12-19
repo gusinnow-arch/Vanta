@@ -203,7 +203,7 @@ function run(argv){
  }})
  delegate=$.VantaActions.alloc.init
  app=$.NSApplication.sharedApplication;app.setActivationPolicy(0)
- app.applicationIconImage=$.NSImage.alloc.initWithContentsOfFile(argv[0]+'/Vanta.icns')
+ app.applicationIconImage=$.NSImage.alloc.initWithContentsOfFile(argv[0]+'/Vanta.png')
  win=$.NSWindow.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0,0,W,H),1|2|4|32768,2,false)
  win.title='Vanta';win.titleVisibility=1;win.titlebarAppearsTransparent=true;win.movableByWindowBackground=true;win.releasedWhenClosed=false
  win.backgroundColor=color('121520');win.center

@@ -183,6 +183,7 @@ final class Controller: NSObject, NSApplicationDelegate {
 let controller=Controller()
 if CommandLine.arguments.contains("--test") {
     controller.setup()
+    guard let icon = Bundle.main.url(forResource:"AppIcon",withExtension:"icns"), let decoded=NSImage(contentsOf:icon), decoded.isValid, decoded.tiffRepresentation != nil else {fatalError("Icon decode failed")}
     for i in 0...4 {
         guard let a=controller.eval("tab=\(i);paint()")?.toArray(),a.count>10 else {fatalError("layout")}
     }
