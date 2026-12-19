@@ -1,4 +1,4 @@
-![Vanta — System monitor for Intel Mac](docs/cover.svg)
+![Vanta — System monitor for Intel Mac](docs/wave.svg)
 
 # Vanta для macOS
 
