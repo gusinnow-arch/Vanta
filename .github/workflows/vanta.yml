@@ -1,0 +1,27 @@
+name: Vanta Intel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, vanta-build]
+    paths: ['Sources/**', 'Vanta.app/**', 'build.command', '.github/workflows/vanta.yml', 'preview.js']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - run: node preview.js
+      - run: bash build.command
+      - name: Test native layout on runner
+        run: |
+          binary=$(find build -path '*/Contents/MacOS/Vanta' -type f | head -1)
+          "$binary" --test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vanta-High-Sierra
+          path: build/Vanta-Intel.zip
+          if-no-files-found: error

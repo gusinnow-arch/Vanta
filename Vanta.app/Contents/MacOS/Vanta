@@ -1,0 +1,4 @@
+#!/bin/bash
+cd "$(dirname "$0")/../Resources" || exit 1
+export LC_ALL=C
+exec /usr/bin/osascript -l JavaScript "$PWD/main.js" "$PWD"
